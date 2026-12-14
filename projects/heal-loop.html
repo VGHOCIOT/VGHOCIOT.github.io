@@ -5,38 +5,56 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Self-healing builder in a browser tab | Vlad Hociota</title>
 <meta name="description" content="An agent that writes an app, runs it in an in-browser Node.js sandbox, and patches it from real runtime errors, with an experiment comparing feedback against fresh attempts.">
-<link rel="stylesheet" href="../style.css">
+<meta name="theme-color" content="#07100c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2712%27 fill=%27%2334c774%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header>
-  <a class="name" href="../index.html">Vlad Hociota</a>
-  <nav aria-label="Primary"><a href="../index.html#projects">All projects</a></nav>
+<canvas id="scene" aria-hidden="true" data-intensity="0.55" data-density="0.7"></canvas>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><i aria-hidden="true"></i>Vlad Hociota</a>
+    <nav aria-label="Primary"><ul><li><a href="../index.html#projects">All projects</a></li><li><a href="../index.html#contact">Contact</a></li></ul></nav>
+  </div>
 </header>
 <main id="main">
-  <h1>Self-healing builder in a browser tab</h1>
-  <p class="lede">An agent writes a small app, runs it in a real Node.js process inside the browser, and fixes it from the actual errors, with no backend. <a href="https://github.com/VGHOCIOT/webcontainer-agent-repair">Source on GitHub</a>.</p>
-  <ul class="tags"><li>TypeScript</li><li>React</li><li>WebContainers</li><li>Claude API</li><li>Vite</li></ul>
+  <section class="cs-hero"><div class="wrap">
+    <a class="back" href="../index.html#projects">← All projects</a>
+    <p class="eyebrow">Experiment</p>
+    <h1>Self-healing builder in a browser tab</h1>
+    <p class="lede">An agent writes a small app, runs it in a real Node.js process inside the browser, and fixes it from the actual errors, with no backend.</p>
+    <ul class="chips"><li>TypeScript</li><li>React</li><li>WebContainers</li><li>Claude API</li><li>Vite</li></ul>
+    <div class="cta" style="margin-top:1.5rem"><a class="btn primary" href="https://github.com/VGHOCIOT/webcontainer-agent-repair">Source on GitHub</a></div>
+  </div></section>
 
-  <h2>The question</h2>
-  <p>When an AI-written app breaks, does feeding the real runtime error back to the model fix it more often than simply asking again from scratch? And if it does, is that because the model debugged the error, or only because it was told more about the requirements?</p>
+  <section class="block"><div class="wrap">
+    <div class="section-head reveal"><span>01</span><h2>The question</h2></div>
+    <div class="prose reveal"><p>When an AI-written app breaks, does feeding the real runtime error back to the model fix it more often than simply asking again from scratch? And if it does, is that because the model debugged the error, or only because it was told more about the requirements?</p></div>
+  </div></section>
 
-  <h2>How it works</h2>
-  <ul>
-    <li><strong>In-browser runtime.</strong> WebContainers boots a real Node.js process with a filesystem and <code>npm install</code> inside the browser tab. Nothing runs on a server.</li>
-    <li><strong>Agent loop.</strong> Write code, install, start, validate. On any failure the captured output goes back to the model as the next prompt, up to a capped number of attempts.</li>
-    <li><strong>Diff-apply.</strong> After the first attempt only changed files are written and dropped files are removed, so a stale module cannot hide the bug.</li>
-    <li><strong>No-progress guard.</strong> The loop tracks a fingerprint of the files and the failure each attempt. Repeats escalate the prompt, and two stalls in a row stop the run.</li>
-    <li><strong>Frontend grading.</strong> A model-written driver performs real clicks and typing in a hidden preview and reports pass or fail, so frontend bugs are caught, not just API errors.</li>
-    <li><strong>Graders are verified first.</strong> A generated grader must pass a hand-written reference app and fail deliberately broken variants before it may score anything.</li>
-  </ul>
+  <section class="block"><div class="wrap">
+    <div class="section-head reveal"><span>02</span><h2>How it works</h2></div>
+    <div class="issues reveal">
+      <article><h3>In-browser runtime</h3><p>WebContainers boots a real Node.js process with a filesystem and <code>npm install</code> inside the browser tab. Nothing runs on a server.</p></article>
+      <article><h3>Agent loop</h3><p>Write code, install, start, validate. On any failure the captured output goes back to the model as the next prompt, up to a capped number of attempts.</p></article>
+      <article><h3>Diff-apply and a no-progress guard</h3><p>After the first attempt only changed files are written and dropped files are removed, so a stale module cannot hide a bug. The loop fingerprints each attempt, escalates the prompt on repeats and stops after two stalls in a row.</p></article>
+      <article><h3>Frontend grading</h3><p>A model-written driver performs real clicks and typing in a hidden preview and reports pass or fail, so frontend bugs are caught and not only API errors.</p></article>
+      <article><h3>Graders are verified first</h3><p>A generated grader must pass a hand-written reference app and fail deliberately broken variants before it may score anything.</p></article>
+    </div>
+  </div></section>
 
-  <h2>The experiment</h2>
-  <p>Each run is attempted in several arms, scored by the same graders with the same attempt cap: <em>healing</em> (sees the previous code and the real error), <em>spec-only</em> (fresh attempts from the spec alone, the control), and <em>informed</em> (fresh attempts that also see the names of the grader's checks). Comparing them separates the effect of being told the requirements from the effect of debugging. The design, fixed settings and validity rules were written down before any batch was run so settings could not be adjusted after seeing numbers. Results are reported with 95% Wilson confidence intervals and a gap is only called a difference when the intervals do not overlap.</p>
-
-  <h2>Status</h2>
-  <p>The tool, the graders and the analysis script are built. Results from a full batch are not published yet; this page will be updated with them.</p>
+  <section class="block"><div class="wrap">
+    <div class="section-head reveal"><span>03</span><h2>The experiment</h2></div>
+    <div class="prose reveal">
+      <p>Each run is attempted in several arms, scored by the same graders with the same attempt cap: <em>healing</em> (sees the previous code and the real error), <em>spec-only</em> (fresh attempts from the spec alone, the control), and <em>informed</em> (fresh attempts that also see the names of the grader's checks). Comparing them separates the effect of being told the requirements from the effect of debugging.</p>
+      <p>The design, fixed settings and validity rules were written down before any batch was run, so settings could not be adjusted after seeing numbers. Results are reported with 95% Wilson confidence intervals, and a gap is only called a difference when the intervals do not overlap.</p>
+      <div class="callout"><p><strong>Status:</strong> the tool, the graders and the analysis script are built. Results from a full batch are not published yet, and this page will be updated when they are.</p></div>
+    </div>
+  </div></section>
 </main>
-<footer><a href="../index.html">Back to all projects</a></footer>
+<footer><div class="wrap"><span>© <span data-year>2026</span> Vlad Hociota</span><a href="../index.html">Back to all projects</a></div></footer>
+<script type="module" src="../assets/scene.js"></script>
+<script type="module" src="../assets/ui.js"></script>
 </body>
 </html>

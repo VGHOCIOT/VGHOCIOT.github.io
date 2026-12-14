@@ -5,50 +5,111 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vlad Hociota | Full-stack developer</title>
 <meta name="description" content="Full-stack developer in Toronto working with React, TypeScript, Node.js, PostgreSQL and AWS. Projects and write-ups.">
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#07100c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2712%27 fill=%27%2334c774%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header>
-  <a class="name" href="index.html">Vlad Hociota</a>
-  <nav aria-label="Primary">
-    <a href="#projects">Projects</a>
-    <a href="#skills">Skills</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<canvas id="scene" aria-hidden="true" data-intensity="1"></canvas>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><i aria-hidden="true"></i>Vlad Hociota</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
 </header>
+
 <main id="main">
-  <h1>Full-stack developer who ships and operates what he builds.</h1>
-  <p class="lede">About four years building real-time web platforms and cloud infrastructure with React, TypeScript, Node.js, PostgreSQL and AWS. Based in Toronto and open to roles in Toronto and Dublin.</p>
-  <p>Systems Design Engineering graduate (University of Waterloo). Most recently on a real-time data platform handling thousands of records per operation, where I work on frontend performance, bulk-operation reliability and infrastructure decisions. Outside work I build self-hosted tools and run small experiments on new tooling.</p>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Full-stack developer · Toronto</p>
+      <h1>I build <span class="grad">real-time web platforms</span> and the cloud they run on.</h1>
+      <p class="lede">About four years across React, TypeScript, Node.js, PostgreSQL and AWS. Recently: keeping a live data interface responsive with <strong>10,000+ records selected at once</strong>, and hardening the infrastructure underneath it.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">See projects</a>
+        <a class="btn" href="https://github.com/VGHOCIOT">GitHub</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+      <ul class="chips" aria-label="Main technologies">
+        <li>React</li><li>TypeScript</li><li>Node.js</li><li>FastAPI</li><li>PostgreSQL</li><li>AWS</li><li>Terraform</li>
+      </ul>
+    </div>
+  </section>
 
-  <h2 id="projects">Projects</h2>
+  <section class="block" id="projects">
+    <div class="wrap">
+      <div class="section-head reveal"><span>01</span><h2>Projects</h2></div>
+      <div class="cards">
+        <article class="card feature reveal">
+          <span class="status">Case study · finished</span>
+          <figure class="shot"><img src="img/inventory_screenshot.png" alt="Inventory screen of Kitchen Inventory, showing items grouped by location with quantities and expiry status" width="1200" height="750" loading="lazy"></figure>
+          <h3><a href="projects/kitchen-inventory.html">Kitchen Inventory</a></h3>
+          <p>A self-hosted inventory and recipe system for a wall-mounted tablet: barcode and receipt scanning, FEFO stock lots, and recipes ranked by what you can cook tonight. The write-up covers nine months of commits, what went wrong, and why I stopped.</p>
+          <ul class="chips"><li>FastAPI</li><li>PostgreSQL</li><li>React</li><li>TypeScript</li><li>Docker</li><li>Claude Vision</li></ul>
+          <p style="margin:1rem 0 0" class="links"><a class="more" href="projects/kitchen-inventory.html">Read the case study →</a><a href="https://github.com/VGHOCIOT/kitchen-inventory">Source</a></p>
+        </article>
+        <article class="card reveal">
+          <span class="status">Experiment · results pending</span>
+          <h3><a href="projects/heal-loop.html">Self-healing builder in a browser tab</a></h3>
+          <p>An agent writes an app, runs it in a real Node.js sandbox inside the browser, and patches it from the actual runtime errors. Includes an experiment design to test whether feedback beats fresh attempts.</p>
+          <ul class="chips"><li>TypeScript</li><li>React</li><li>WebContainers</li><li>Claude API</li></ul>
+          <p style="margin:1rem 0 0" class="links"><a class="more" href="projects/heal-loop.html">Read the write-up →</a><a href="https://github.com/VGHOCIOT/webcontainer-agent-repair">Source</a></p>
+        </article>
+        <article class="card reveal">
+          <span class="status">Elsewhere</span>
+          <h3><a href="https://github.com/VGHOCIOT">More on GitHub</a></h3>
+          <p>Smaller repositories, experiments and interview practice work live on my GitHub profile.</p>
+          <p style="margin:1rem 0 0" class="links"><a class="more" href="https://github.com/VGHOCIOT">github.com/VGHOCIOT →</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-  <article class="card">
-    <h3><a href="projects/kitchen-inventory.html">Kitchen Inventory</a></h3>
-    <p>A self-hosted inventory and recipe system for a wall-mounted tablet. Scan barcodes, photograph receipts, import recipes by URL, and see what you can cook tonight.</p>
-    <ul class="tags"><li>FastAPI</li><li>PostgreSQL</li><li>React</li><li>TypeScript</li><li>Docker</li><li>Claude Vision</li></ul>
-    <p><a href="projects/kitchen-inventory.html">Read the write-up</a> · <a href="https://github.com/VGHOCIOT/kitchen-inventory">Source</a></p>
-  </article>
+  <section class="block" id="skills">
+    <div class="wrap">
+      <div class="section-head reveal"><span>02</span><h2>What I work with</h2></div>
+      <div class="skills reveal">
+        <div><h3>Frontend</h3><p>React, TypeScript, Redux Toolkit, WebSockets, Web Workers, Vite, Tailwind</p></div>
+        <div><h3>Backend</h3><p>Node.js, FastAPI, Ruby on Rails, Spring Boot, REST APIs</p></div>
+        <div><h3>Data</h3><p>PostgreSQL, DynamoDB, MongoDB, Alembic migrations</p></div>
+        <div><h3>Cloud and delivery</h3><p>AWS, Terraform, Docker, GitHub Actions</p></div>
+      </div>
+    </div>
+  </section>
 
-  <article class="card">
-    <h3><a href="projects/heal-loop.html">Self-healing builder in a browser tab</a></h3>
-    <p>An agent writes a small app, runs it in a real Node.js sandbox inside the browser, and patches it from the actual runtime errors. Built as an experiment to measure whether feedback beats fresh attempts.</p>
-    <ul class="tags"><li>TypeScript</li><li>React</li><li>WebContainers</li><li>Claude API</li></ul>
-    <p><a href="projects/heal-loop.html">Read the write-up</a> · <a href="https://github.com/VGHOCIOT/webcontainer-agent-repair">Source</a></p>
-  </article>
+  <section class="block" id="experience">
+    <div class="wrap">
+      <div class="section-head reveal"><span>03</span><h2>Experience</h2></div>
+      <ul class="roles reveal">
+        <li><time>2024 – now</time><div><b>Full Stack Developer, Jamlabs Data Science</b><span>Real-time data platform work: frontend performance, reliable bulk operations, audit-grade event records and AWS infrastructure decisions.</span></div></li>
+        <li><time>2022 – 2024</time><div><b>Full Stack Developer, Harled Inc</b><span>Ruby on Rails with Hotwire and PostgreSQL; led a refactor across 50+ endpoints and ran sprint planning for a cross-functional team.</span></div></li>
+        <li><time>2020</time><div><b>Full Stack Engineer, Reklaim</b><span>Rewards-flow changes and event instrumentation.</span></div></li>
+        <li><time>2017 – 2022</time><div><b>BASc Systems Design Engineering, University of Waterloo</b><span>Computing option.</span></div></li>
+      </ul>
+    </div>
+  </section>
 
-  <h2 id="skills">Skills</h2>
-  <dl>
-    <dt>Frontend</dt><dd>React, TypeScript, Redux Toolkit, WebSockets, Web Workers, Vite</dd>
-    <dt>Backend</dt><dd>Node.js, FastAPI, Ruby on Rails, Spring Boot, REST APIs</dd>
-    <dt>Data</dt><dd>PostgreSQL, DynamoDB, MongoDB</dd>
-    <dt>Cloud and delivery</dt><dd>AWS, Terraform, Docker, GitHub Actions</dd>
-  </dl>
-
-  <h2 id="contact">Contact</h2>
-  <p>The quickest way to reach me is email: <a href="mailto:vladg.hociota@gmail.com">vladg.hociota@gmail.com</a>. I'm also on <a href="https://www.linkedin.com/in/vhociota">LinkedIn</a> and <a href="https://github.com/VGHOCIOT">GitHub</a>.</p>
+  <section class="contact block" id="contact">
+    <div class="wrap reveal">
+      <h2>Let's talk</h2>
+      <p>I'm looking for full-stack roles in Toronto and Dublin. Email is the quickest way to reach me.</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:vladg.hociota@gmail.com">vladg.hociota@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/vhociota">LinkedIn</a>
+        <a class="btn" href="https://github.com/VGHOCIOT">GitHub</a>
+      </div>
+    </div>
+  </section>
 </main>
-<footer>© Vlad Hociota</footer>
+<footer><div class="wrap"><span>© <span data-year>2026</span> Vlad Hociota</span><span>Built with plain HTML, CSS and three.js</span></div></footer>
+<script type="module" src="assets/scene.js"></script>
+<script type="module" src="assets/ui.js"></script>
 </body>
 </html>
